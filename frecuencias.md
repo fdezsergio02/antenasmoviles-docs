@@ -82,19 +82,6 @@ Actualizado: 2026-12
 | Vodafone | 214-01 | 1950–1965 | 2140–2155 |
 | Movistar | 214-07 | 1965–1980 | 2155–2170 |
 
-## B39
-
-- Frecuencia: 1900 MHz
-- Dúplex: TDD
-- Banda: 1880–1920
-
-| Titular  | PLMN   | Frecuencias |
-| -------- | ------ | ----------- |
-| Orange   | 214-03 | 1900–1905   |
-| Vodafone | 214-01 | 1905–1910   |
-| Movistar | 214-07 | 1910–1915   |
-| Orange   | 214-03 | 1915–1920   |
-
 ## B40
 
 - Frecuencia: 2300 MHz
@@ -155,11 +142,12 @@ Actualizado: 2026-12
 | Titular  | PLMN   | Frecuencias |
 | -------- | ------ | ----------- |
 | Orange   | 214-03 | 26100–26300 |
-| Vodafone | 214-01 | 26300–26500 |
 | Movistar | 214-07 | 26500–27500 |
 
 <!--
 Datos de Kunagi7, copia de antenasmoviles.es/frecuenciasoperador.
+Diferencias con esa página: sin la B39 (los operadores pidieron devolverla) y sin el bloque de Vodafone en 26 GHz
+(lo devolvió).
 Formato y reglas: README.md.
 
 MIT License
