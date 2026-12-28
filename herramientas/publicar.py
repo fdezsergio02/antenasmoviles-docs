@@ -8,16 +8,25 @@ Si algo está mal, dice el fichero y la línea, y no se publica nada. Lo que gen
   wiki/es/<id>.md       el artículo sin cabecera, con las imágenes como `wiki/img/<nombre>.webp`
   wiki/img/             las imágenes en WebP y la miniatura de cada artículo (su primera imagen)
   frecuencias.md/.json  las frecuencias, tal cual y ya leídas
+  app/v1.json           todo lo anterior en un fichero, con los artículos ya leídos: lo que descarga la app
+
+La app se salta los campos y los tipos de bloque que no conoce, así que se pueden añadir. Un cambio que rompa lo que
+ya hay va en `app/v2.json`, y `v1.json` se sigue publicando para las versiones instaladas.
 """
+import hashlib
 import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import unicodedata
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
+from markdown_it import MarkdownIt
+from markdown_it.tree import SyntaxTreeNode
 from PIL import Image, ImageOps
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -109,6 +118,103 @@ def comprobar_cuerpo(fichero, cuerpo, primera):
         error(fichero, primera, "hay un bloque de código (```) sin cerrar")
 
 
+class NoAdmitido(Exception):
+    def __init__(self, nodo, texto):
+        super().__init__(texto)
+        self.nodo = nodo
+
+
+def leer_bloques(fichero, cuerpo, primera):
+    """El artículo como lista de bloques para la app; lo que no se admite es un error con su línea."""
+    raiz = SyntaxTreeNode(MarkdownIt("commonmark").enable("table").parse(cuerpo))
+    salida = bloques = []
+    for nodo in raiz.children:
+        try:
+            if nodo.type == "hr":
+                if bloques is not salida:
+                    raise NoAdmitido(nodo, "solo puede haber una línea ---, la de los créditos")
+                bloques = []
+                salida.append({"tipo": "creditos", "bloques": bloques})
+            else:
+                bloques.append(leer_bloque(nodo))
+        except NoAdmitido as e:
+            # Lo de dentro de una frase no tiene línea propia: se da la del bloque que lo contiene.
+            con_linea = e.nodo
+            while con_linea.map is None and con_linea.parent is not None and not con_linea.parent.is_root:
+                con_linea = con_linea.parent
+            error(fichero, primera + (con_linea.map or nodo.map)[0], str(e))
+    return salida
+
+
+def leer_bloque(nodo):
+    tipo = nodo.type
+    if tipo == "paragraph":
+        dentro = nodo.children[0].children
+        if len(dentro) == 1 and dentro[0].type == "image":
+            return {"tipo": "imagen", "nombre": Path(dentro[0].attrs["src"]).stem, "descripcion": dentro[0].content}
+        return {"tipo": "parrafo", "texto": leer_texto(nodo)}
+    if tipo == "heading":
+        nivel = int(nodo.tag[1])
+        if nivel not in (2, 3):
+            raise NoAdmitido(nodo, "los apartados van con ## o ###")
+        return {"tipo": "titulo", "nivel": nivel, "texto": leer_texto(nodo)}
+    if tipo in ("bullet_list", "ordered_list"):
+        return {
+            "tipo": "lista",
+            "ordenada": tipo == "ordered_list",
+            "inicio": int(nodo.attrs.get("start", 1)),
+            "elementos": [[leer_bloque(b) for b in elemento.children] for elemento in nodo.children],
+        }
+    if tipo == "table":
+        filas = [[leer_texto(celda) for celda in fila.children] for parte in nodo.children for fila in parte.children]
+        return {"tipo": "tabla", "cabecera": filas[0], "filas": filas[1:]}
+    if tipo in ("fence", "code_block"):
+        return {"tipo": "codigo", "contenido": nodo.content.rstrip("\n")}
+    if tipo == "blockquote":
+        return {"tipo": "nota", "bloques": [leer_bloque(b) for b in nodo.children]}
+    raise NoAdmitido(nodo, "esto no se puede usar en un artículo")
+
+
+def leer_texto(nodo):
+    """Los tramos de un texto: `t` y, si toca, `negrita`, `cursiva`, `codigo` y `url`."""
+    tramos = []
+
+    def poner(texto, formato):
+        if not texto:
+            return
+        if tramos and {k: v for k, v in tramos[-1].items() if k != "t"} == formato:
+            tramos[-1]["t"] += texto
+        else:
+            tramos.append({"t": texto, **formato})
+
+    def recorrer(hijos, formato):
+        for hijo in hijos:
+            if hijo.type == "text":
+                poner(hijo.content, formato)
+            elif hijo.type == "softbreak":
+                poner(" ", formato)
+            elif hijo.type == "hardbreak":
+                poner("\n", formato)
+            elif hijo.type == "code_inline":
+                poner(hijo.content, {**formato, "codigo": True})
+            elif hijo.type == "strong":
+                recorrer(hijo.children, {**formato, "negrita": True})
+            elif hijo.type == "em":
+                recorrer(hijo.children, {**formato, "cursiva": True})
+            elif hijo.type == "link":
+                if not hijo.attrs["href"].startswith("https://"):
+                    raise NoAdmitido(hijo, f"el enlace «{hijo.attrs['href']}» tiene que empezar por https://")
+                recorrer(hijo.children, {**formato, "url": hijo.attrs["href"]})
+            elif hijo.type == "image":
+                raise NoAdmitido(hijo, "la imagen va sola, en su propia línea y con una línea en blanco antes y después")
+            else:
+                raise NoAdmitido(hijo, "esto no se puede usar en un artículo")
+
+    for linea in nodo.children:
+        recorrer(linea.children, {})
+    return tramos
+
+
 def leer_wiki():
     articulos, ordenes, ingles = [], {}, {}
     for fichero in sorted((RAIZ / "wiki").glob("*.md")):
@@ -126,7 +232,8 @@ def leer_wiki():
             ordenes[orden] = fichero.name
         if cab.get("grupo_en"):
             ingles[cab.get("grupo")] = cab["grupo_en"]
-        articulos.append((orden, fichero.stem, cab, cuerpo.strip() + "\n"))
+        bloques = leer_bloques(fichero, cuerpo, primera)
+        articulos.append((orden, fichero.stem, cab, cuerpo.strip() + "\n", bloques))
     if not articulos:
         error(RAIZ / "wiki", 1, "no hay ningún artículo")
     return articulos, ingles
@@ -147,11 +254,19 @@ def comprobar_imagenes():
         por_nombre[img.stem] = img.name
 
 
+def guardar_imagen(im, nombre, calidad, imagenes):
+    """Guarda [im] en WebP y apunta en [imagenes] su medida y su hash, para que la app sepa si ha cambiado."""
+    destino = SALIDA / f"wiki/img/{nombre}.webp"
+    im.save(destino, quality=calidad, method=6)
+    imagenes[nombre] = {"hash": hashlib.sha256(destino.read_bytes()).hexdigest()[:8], "ancho": im.width, "alto": im.height}
+
+
 def escribir_wiki(articulos, ingles):
+    """Escribe la wiki y devuelve sus grupos y sus imágenes, como van en `app/v1.json`."""
     (SALIDA / "wiki/es").mkdir(parents=True)
     (SALIDA / "wiki/img").mkdir()
-    grupos = {}
-    for _, id_, cab, cuerpo in sorted(articulos, key=lambda a: a[0]):
+    grupos, de_la_app, imagenes = {}, {}, {}
+    for _, id_, cab, cuerpo, bloques in sorted(articulos, key=lambda a: a[0]):
         entrada = {
             "id": id_,
             "titulo": {"es": cab["titulo"], "en": cab.get("titulo_en") or cab["titulo"]},
@@ -166,17 +281,32 @@ def escribir_wiki(articulos, ingles):
                 im = im.convert("RGBA" if "A" in im.getbands() or "transparency" in im.info else "RGB")
                 grande = im.copy()
                 grande.thumbnail((LADO_MAX, LADO_MAX))
-                grande.save(SALIDA / f"wiki/img/{ruta.stem}.webp", quality=82, method=6)
+                guardar_imagen(grande, ruta.stem, 82, imagenes)
                 if ruta == usadas[0]:
-                    mini = f"wiki/img/{id_}-mini.webp"
-                    ImageOps.fit(im, (112, 112)).save(SALIDA / mini, quality=80, method=6)
-                    entrada["miniatura"] = mini
+                    guardar_imagen(ImageOps.fit(im, (112, 112)), f"{id_}-mini", 80, imagenes)
+                    entrada["miniatura"] = f"wiki/img/{id_}-mini.webp"
         cuerpo = IMAGEN.sub(lambda m: f"![{m[1]}](wiki/img/{Path(m[2]).stem}.webp)", cuerpo)
         (SALIDA / f"wiki/es/{id_}.md").write_text(cuerpo, encoding="utf-8")
         nombre = cab["grupo"]
         grupo = grupos.setdefault(nombre, {"titulo": {"es": nombre, "en": ingles.get(nombre, nombre)}, "articulos": []})
         grupo["articulos"].append(entrada)
+        de_la_app.setdefault(nombre, {"grupo": nombre, "articulos": []})["articulos"].append({
+            "id": id_,
+            "titulo": cab["titulo"],
+            "resumen": cab["resumen"],
+            "icono": entrada["icono"],
+            "miniatura": f"{id_}-mini" if usadas else None,
+            "bloques": bloques,
+        })
     escribir_json("wiki/indice.json", {"grupos": list(grupos.values())})
+    return list(de_la_app.values()), imagenes
+
+
+def fecha_del_contenido():
+    """La del último commit, en UTC: publicar otra vez lo mismo da el mismo fichero."""
+    cruda = subprocess.run(["git", "log", "-1", "--format=%cI"], cwd=RAIZ, capture_output=True, text=True, check=True)
+    fecha = datetime.fromisoformat(cruda.stdout.strip()).astimezone(timezone.utc)
+    return fecha.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def escribir_json(ruta, datos):
@@ -307,9 +437,12 @@ def main():
         return 1
     shutil.rmtree(SALIDA, ignore_errors=True)
     SALIDA.mkdir()
-    escribir_wiki(articulos, ingles)
+    wiki, imagenes = escribir_wiki(articulos, ingles)
     shutil.copy(RAIZ / "frecuencias.md", SALIDA)
     escribir_json("frecuencias.json", frecuencias)
+    (SALIDA / "app").mkdir()
+    escribir_json("app/v1.json", {"fecha": fecha_del_contenido(), "wiki": wiki, "imagenes": imagenes,
+                                  "frecuencias": frecuencias})
     print(f"Todo bien: {len(articulos)} artículos y {len(frecuencias['bandas'])} bandas.")
     return 0
 

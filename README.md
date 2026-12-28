@@ -91,10 +91,11 @@ En [`frecuencias.md`](frecuencias.md) hay una tabla por banda. Al cambiar algo, 
 <details>
 <summary>Para quien programa</summary>
 
-`python3 herramientas/publicar.py` (con `pyyaml` y `pillow`) comprueba todo y genera `_site/`, que se publica en <https://fdezsergio02.github.io/antenasmoviles-docs/>:
+`python3 herramientas/publicar.py` (con `pyyaml`, `pillow` y `markdown-it-py`) comprueba todo y genera `_site/`, que se publica en <https://fdezsergio02.github.io/antenasmoviles-docs/>:
 
 - `wiki/indice.json`, `wiki/es/<id>.md` y `wiki/img/*.webp`, con el mismo formato que usa la web
 - `frecuencias.md` y `frecuencias.json`
+- `app/v1.json`, todo en un fichero para la app de Android
 
 </details>
 
