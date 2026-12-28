@@ -1,11 +1,11 @@
 ---
 titulo: "Tipos de RAN Sharing"
-resumen: "De compartir solo la torre a compartir el core."
+resumen: "De compartir la torre a compartir el core"
 grupo: "Conceptos"
 orden: 20
 icono: share
 titulo_en: "Types of RAN Sharing"
-resumen_en: "From sharing just the tower to sharing the core."
+resumen_en: "From sharing the tower to sharing the core"
 grupo_en: "Concepts"
 ---
 

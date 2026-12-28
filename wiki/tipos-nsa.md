@@ -1,11 +1,11 @@
 ---
 titulo: "Tipos de NSA del modo FTM"
-resumen: "EN-DC, NE-DC, NGEN-DC…: qué core y qué radio usa cada uno."
+resumen: "EN-DC, NE-DC, NGEN-DC y los demás"
 grupo: "En tu móvil"
 orden: 100
 icono: device_hub
 titulo_en: "NSA types in Field Test Mode"
-resumen_en: "EN-DC, NE-DC, NGEN-DC…: which core and radio each one uses."
+resumen_en: "EN-DC, NE-DC, NGEN-DC and the rest"
 grupo_en: "On your phone"
 ---
 

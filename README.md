@@ -35,7 +35,7 @@ En [`wiki/`](wiki), pulsa **Add file → Create new file** y ponle un nombre com
 ```
 ---
 titulo: "Título del artículo"
-resumen: "Una frase corta que sale en la lista."
+resumen: "Lo que hay dentro, en pocas palabras y sin punto final"
 grupo: "Conceptos"
 orden: 45
 icono: cell_tower

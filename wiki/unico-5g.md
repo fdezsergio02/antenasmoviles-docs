@@ -1,11 +1,11 @@
 ---
 titulo: "Mapas del Único 5G"
-resumen: "A qué operador le tocó la subvención en cada provincia."
+resumen: "Operador con la subvención en cada provincia"
 grupo: "Mapas"
 orden: 70
 icono: 5g
 titulo_en: "Único 5G maps"
-resumen_en: "Which carrier got the subsidy in each province."
+resumen_en: "Carrier with the subsidy in each province"
 grupo_en: "Maps"
 ---
 

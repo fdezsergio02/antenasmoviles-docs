@@ -1,11 +1,11 @@
 ---
 titulo: "¿Qué significa ERx?"
-resumen: "Los seis tipos de estación radioeléctrica y cuáles salen en los datos oficiales."
+resumen: "Los seis tipos de estación radioeléctrica"
 grupo: "Conceptos"
 orden: 30
 icono: category
 titulo_en: "What does ERx mean?"
-resumen_en: "The six types of radio station and which ones appear in the official data."
+resumen_en: "The six types of radio station"
 grupo_en: "Concepts"
 ---
 

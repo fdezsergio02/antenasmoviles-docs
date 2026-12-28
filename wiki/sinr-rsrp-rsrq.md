@@ -1,11 +1,11 @@
 ---
 titulo: "¿Qué significan RSRP, RSRQ y SINR?"
-resumen: "Los tres indicadores de la señal 4G y 5G, y qué valores son buenos."
+resumen: "Qué mide cada uno y qué valores son buenos"
 grupo: "Conceptos"
 orden: 40
 icono: signal_cellular_alt
 titulo_en: "What do RSRP, RSRQ and SINR mean?"
-resumen_en: "The three 4G and 5G signal indicators, and which values are good."
+resumen_en: "What each one measures and which values are good"
 grupo_en: "Concepts"
 ---
 

@@ -72,6 +72,9 @@ def leer_articulo(fichero):
     for campo in ("titulo", "resumen", "grupo"):
         if not isinstance(cab.get(campo), str) or not cab[campo].strip():
             error(fichero, 1, f"falta «{campo}» en la cabecera")
+    for campo in ("resumen", "resumen_en"):
+        if str(cab.get(campo) or "").rstrip().endswith("."):
+            error(fichero, 1, f"«{campo}» va sin punto final, como los demás de la lista")
     if type(cab.get("orden")) is not int:
         error(fichero, 1, "falta «orden» en la cabecera, o no es un número")
     for campo in cab.keys() - CAMPOS:

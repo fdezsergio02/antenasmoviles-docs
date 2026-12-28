@@ -1,11 +1,11 @@
 ---
 titulo: "Mapas de equipos"
-resumen: "Qué fabricante usa cada operador en cada provincia."
+resumen: "Fabricante de cada operador por zonas"
 grupo: "Mapas"
 orden: 60
 icono: map
 titulo_en: "Equipment vendor maps"
-resumen_en: "Which vendor each carrier uses in each province."
+resumen_en: "Each carrier's vendor by area"
 grupo_en: "Maps"
 ---
 

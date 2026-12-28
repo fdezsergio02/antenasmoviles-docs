@@ -1,11 +1,11 @@
 ---
 titulo: "Modo FTM en el iPhone"
-resumen: "Ver la señal en dBm y la celda a la que estás conectado."
+resumen: "Señal en dBm y celda conectada"
 grupo: "En tu móvil"
 orden: 90
 icono: mobile
 titulo_en: "Field Test Mode on iPhone"
-resumen_en: "See the signal in dBm and the cell you're connected to."
+resumen_en: "Signal in dBm and connected cell"
 grupo_en: "On your phone"
 ---
 

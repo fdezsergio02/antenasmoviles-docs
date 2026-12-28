@@ -1,11 +1,11 @@
 ---
 titulo: "RAN Sharing de Vodafone y Orange"
-resumen: "Quién instala las antenas compartidas en las ciudades pequeñas."
+resumen: "Quién instala en las ciudades pequeñas"
 grupo: "Mapas"
 orden: 50
 icono: handshake
 titulo_en: "Vodafone and Orange RAN Sharing"
-resumen_en: "Who installs the shared antennas in smaller cities."
+resumen_en: "Who installs in smaller cities"
 grupo_en: "Maps"
 ---
 

@@ -1,11 +1,11 @@
 ---
 titulo: "Componentes de una estación de telefonía móvil"
-resumen: "Qué hay en una torre: antenas, RRU, BBU, alimentación y transmisión."
+resumen: "Antenas, RRU, BBU, alimentación y transmisión"
 grupo: "Conceptos"
 orden: 10
 icono: cell_tower
 titulo_en: "Parts of a mobile phone base station"
-resumen_en: "What's on a tower: antennas, RRU, BBU, power and backhaul."
+resumen_en: "Antennas, RRU, BBU, power and backhaul"
 grupo_en: "Concepts"
 ---
 

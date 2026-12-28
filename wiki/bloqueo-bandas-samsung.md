@@ -1,11 +1,11 @@
 ---
 titulo: "Bloqueo de bandas en Samsung"
-resumen: "Abrir los ajustes ocultos de red con SystemUI Tuner, con ADB o Shizuku."
+resumen: "Ajustes ocultos de red, con ADB o Shizuku"
 grupo: "En tu móvil"
 orden: 80
 icono: tune
 titulo_en: "Band locking on Samsung"
-resumen_en: "Open the hidden network settings with SystemUI Tuner, via ADB or Shizuku."
+resumen_en: "Hidden network settings, via ADB or Shizuku"
 grupo_en: "On your phone"
 ---
 
