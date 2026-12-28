@@ -278,7 +278,9 @@ def escribir_wiki(articulos, ingles):
         for ruta in usadas:
             with Image.open(RAIZ / "wiki" / ruta) as im:
                 im = ImageOps.exif_transpose(im)
-                im = im.convert("RGBA" if "A" in im.getbands() or "transparency" in im.info else "RGB")
+                # Fondo blanco si es transparente: una leyenda en negro no se leería con el tema oscuro.
+                im = im.convert("RGBA")
+                im = Image.alpha_composite(Image.new("RGBA", im.size, "white"), im).convert("RGB")
                 grande = im.copy()
                 grande.thumbnail((LADO_MAX, LADO_MAX))
                 guardar_imagen(grande, ruta.stem, 82, imagenes)
