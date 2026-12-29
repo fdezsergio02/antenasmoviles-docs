@@ -40,7 +40,6 @@ A fecha del 29/12/2026, estas son las siguientes excepciones:
 
 ### 2.1 Áreas Metropolitanas
 
-Esto incluye las siguientes áreas metropolitanas:
 - Madrid
 - Barcelona
 - Valencia
