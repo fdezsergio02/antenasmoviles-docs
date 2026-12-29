@@ -15,7 +15,7 @@ Esto es lo que se ve en una estación de telefonía móvil:
 
 - **Antena multibanda:** varias antenas en una sola carcasa. La de la foto tiene 10 bocas: son 5 antenas en 1.
 - **Antena monobanda:** emite en una sola banda.
-- **Antena activa 5G:** lleva la radio dentro, junto a la antena.
+- **Antena activa 5G (AAU):** lleva la radio dentro, junto a la antena.
 - **RRU:** la radio de las antenas que no la llevan dentro. Va cerca de ellas, unida con cables.
 - **RET:** el motor que cambia la inclinación de la antena a distancia.
 - **Radioenlace:** une la estación con el resto de la red por radio, cuando no hay fibra.

@@ -38,14 +38,16 @@ El NSA permite usar 2 generaciones de tecnología móvil al mismo tiempo, 4G y 5
 
 Además esto permite realizar intersite, es decir, la banda LTE es de una antena A y la banda NR es de una antena B. Así una antena LTE emitiendo B3 puede sumar una N78 de otro emplazamiento.
 
-Esas siglas se inventaron para reflejar los diferentes tipos de conectividad dual en NR (5G). 
+El intersite ya existía en LTE (Dual Connectivity) pero no estaba tan extendido en las redes españolas.
 
-Se utilizan para indicar quien es el principal y secundario en una agregación de bandas NSA:
+Estos acrónimos o siglas (EN-DC, NE-DC) se inventaron para reflejar los diferentes tipos de conectividad dual en NR (5G). 
+
+Se utilizan para indicar quien es el principal y secundario en una agregación de bandas NSA/SA:
 
 - EN-DC: Indica que la tecnología principal es LTE y la secundaria es NR. El core que manda en este caso es el core LTE (EPC).
 - NE-DC: Indica que la tecnología principal es NR y la secundaria es LTE. El core que manda, es el 5GC.
 - NGEN-DC: El core principal es 5G, pero la tecnología principal es LTE y la secundaria es NR.
-- NR-DC: El intersite del 5G. Tanto la tecnología principal como la secundaria son NR.
+- NR-DC: El intersite del 5G. Tanto la tecnología principal como la secundaria son NR (en España aún no se usa).
 
 ## Tipos habituales en España
 
@@ -53,14 +55,18 @@ Se utilizan para indicar quien es el principal y secundario en una agregación d
 
 Si una antena es exclusivamente 4G pero tiene icono ULI, verá tipo 1.
 
-### NSA 2
+### NSA 2 (5GC, 5G SA)
 
 El móvil está conectado a 5G SA. Se puede ver en O2, Movistar y Orange (a fecha de hoy, solo en la marca Orange) en un iPhone 14 o superior.
 
-### NSA 3
+### NSA 3 (EPC, 5G señalizado)
 
-Cuando el móvil está conectado a una antena 5G pero no está agregando las bandas 5G y solo está en LTE (icono ULI).
+El móvil está conectado a LTE pero la antena le indica que hay 5G SA disponible vía SIB1.
 
-### NSA 7
+### NSA 5 (EPC, 5G no conectado)
 
-Cuando el móvil está conectado a una antena 5G y está agregando las bandas 5G.
+El móvil está conectado a LTE, la antena dispone de 5G NSA, pero en ese momento no lo agrega.
+
+### NSA 7 (5GC, core eLTE)
+
+Cuando el móvil está conectado a una antena con 5G disponible y además está agregando las bandas 5G. El control lo lleva el core eLTE apoyado en 5GC.

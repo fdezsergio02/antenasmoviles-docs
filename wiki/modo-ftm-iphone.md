@@ -29,3 +29,4 @@ O créalo tú: en Atajos, pulsa **+**, elige la acción **Abrir URL**, escribe `
 Pulsa el botón de inicio o desliza hacia arriba.
 
 > Solo sirve para mirar: no se puede cambiar nada. Según la versión de iOS salen más o menos datos, y a veces falla.
+> El menú ha sido rediseñado en varias ocasiones. Los últimos rediseños fueron en iOS 15 e iOS 18.
