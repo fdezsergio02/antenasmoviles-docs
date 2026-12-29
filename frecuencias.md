@@ -10,10 +10,19 @@ Actualizado: 2026-12
 - Bajada: 753–791
 - Hueco: B28
 
-| Titular                 | PLMN   | Subida  | Bajada  |
-| ----------------------- | ------ | ------- | ------- |
-| SIRDEE                  | 214-28 | 698–703 | 753–758 |
-| Autonomías y municipios | 214-40 | 733–736 | 788–791 |
+| Titular                 | PLMN                 | Subida  | Bajada  |
+| ----------------------- | -------------------- | ------- | ------- |
+| SIRDEE                  | 214-40 y 214-05      | 733–736 | 788–791 |
+| Autonomías y municipios | Depende de autonomía | 698–703 | 753–758 |
+
+<!--
+Notas:
+1. La red SIRDEE se encuentra en despliegue en toda España. Se realiza en fases provinciales. Telefónica es la encargada de su despliegue.
+
+2. Las autonomías y municipios disponen de 5MHz para desplegar sus propias redes. En Cataluña se encuentra en proceso de despliegue la red ResCAT, con PLMN 214-709.
+
+-->
+
 
 ## B28 · N28
 
