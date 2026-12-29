@@ -12,8 +12,8 @@ Actualizado: 2026-12
 
 | Titular                 | PLMN                 | Subida  | Bajada  |
 | ----------------------- | -------------------- | ------- | ------- |
-| SIRDEE                  | 214-40 y 214-05      | 733–736 | 788–791 |
 | Autonomías y municipios | Depende de autonomía | 698–703 | 753–758 |
+| SIRDEE                  | 214-40 y 214-05      | 733–736 | 788–791 |
 
 <!--
 Notas:

@@ -49,7 +49,7 @@ Se utilizan para indicar quien es el principal y secundario en una agregación d
 
 ## Tipos habituales en España
 
-### NSA 1
+### NSA 1 (EPC, LTE puro)
 
 Si una antena es exclusivamente 4G pero tiene icono ULI, verá tipo 1.
 
