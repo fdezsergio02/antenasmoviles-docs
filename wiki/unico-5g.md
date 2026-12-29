@@ -13,7 +13,11 @@ grupo_en: "Maps"
 
 ## Movistar
 
-Tiene la subvención en todas las provincias.
+Tiene subvención en todas las provincias.
+
+En las provincias donde Orange y Vodafone **no ganaron emplazamientos**, tienen el 100% de localidades subvencionadas, tanto en Fase 1 como 2 del Único.
+
+En las provincias donde Orange y Vodafone **sí ganaron emplazamientos**, tienen un porcentaje menor de localidades. En las provincias donde se presentó Orange, esta es la mayoritaria, mientras que las Vodafone el porcentaje está más equilibrado.
 
 ## Vodafone y Orange
 
