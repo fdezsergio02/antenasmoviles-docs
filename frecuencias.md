@@ -141,13 +141,13 @@ Actualizado: 2026-12
 
 | Titular  | PLMN   | Frecuencias |
 | -------- | ------ | ----------- |
-| Orange   | 214-03 | 26100–26300 |
-| Movistar | 214-07 | 26500–27500 |
+| Movistar | 214-07 | 25700–26700 |
+| Orange   | 214-03 | 26700–27100 |
 
 <!--
 Datos de Kunagi7, copia de antenasmoviles.es/frecuenciasoperador.
 Diferencias con esa página: sin la B39 (los operadores pidieron devolverla) y sin el bloque de Vodafone en 26 GHz
-(lo devolvió).
+(lo devolvió), y Movistar y Orange en 26 GHz con las frecuencias de sus licencias (esa página las tiene mal).
 Formato y reglas: README.md.
 
 MIT License
