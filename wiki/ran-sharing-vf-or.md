@@ -38,6 +38,8 @@ Como comentamos antes, en las ciudades de más de 175.000 habitantes y en varias
 
 A fecha del 29/12/2026, estas son las siguientes excepciones:
 
+### 2.1 Áreas Metropolitanas
+
 Esto incluye las siguientes áreas metropolitanas:
 - Madrid
 - Barcelona
@@ -47,7 +49,9 @@ Esto incluye las siguientes áreas metropolitanas:
 - Murcia
 - Palma de Mallorca
 - A Coruña
-Además de las siguientes ciudades:
+
+### 2.2 Ciudades
+
 - Vigo
 - Valladolid
 - Zaragoza
@@ -58,6 +62,14 @@ Además de las siguientes ciudades:
 - Badajoz
 - Las Palmas de Gran Canaria
 - Santa Cruz de Tenerife
+
+### 2.3 Los SWAPs
+
+Además de estas excepciones, en Orange hay casos especiales que denominamos SWAP. Los swaps son emplazamientos de la extinta red Yoigo (apagada en 2025), que Orange ha renovado para emitir Orange en exclusiva. No se comparten con Vodafone.
+
+Suelen emitir siempre la misma configuración de bandas (B1+B3+B20+B28) y se suelen encontrar en su mayoría dentro de la zona roja. 
+
+Se utilizan en la mayoría de casos como refuerzo a las antenas RAN, en especial si en esa localidad hay muchos clientes de las marcas del grupo Orange.
 
 ## 3. ¿Como identificar si la antena es RAN o propia?
 
